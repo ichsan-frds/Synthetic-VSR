@@ -38,9 +38,17 @@ def process_sequence(seq_name, img_paths, dataset_name):
         hr_path = hr_dir / filename
         lr_path = lr_dir / filename
 
-        shutil.copy(str(img), str(hr_path))
+        if hr_path.exists() and lr_path.exists():
+            print(f"  [SKIP] {filename}")
+            continue
 
-        downsample_ffmpeg(hr_path, lr_path)
+        print(f"[PROC] {filename}")
+
+        if not hr_path.exists():
+            shutil.copy(str(img), str(hr_path))
+
+        if not lr_path.exists():
+            downsample_ffmpeg(hr_path, lr_path)
 
 print("SYNTHIA")
 
