@@ -162,3 +162,9 @@ cython_debug/
 # Dataset
 dataset/
 dataset_processed/
+
+# Training
+checkpoints/
+
+# Results
+results/
