@@ -5,7 +5,7 @@ from pathlib import Path
 INPUT_ROOT = Path("dataset")
 OUTPUT_ROOT = Path("dataset_processed")
 
-SCALE = 4
+SCALE = 2
 
 def downsample_ffmpeg(input_img, output_img):
     cmd = [
