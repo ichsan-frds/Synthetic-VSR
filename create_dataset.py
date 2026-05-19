@@ -18,7 +18,6 @@ def downsample_ffmpeg(input_img, output_img):
     ]
     subprocess.run(cmd)
 
-
 def process_sequence(seq_name, img_paths, dataset_name):
 
     hr_dir = OUTPUT_ROOT / dataset_name / seq_name / "HR"
